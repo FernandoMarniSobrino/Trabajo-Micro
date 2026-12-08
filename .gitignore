@@ -20,3 +20,6 @@ RemoteSystemsTempFiles/
 Thumbs.db
 *~
 *.swp
+
+# Ajustes locales del IDE
+.settings/
