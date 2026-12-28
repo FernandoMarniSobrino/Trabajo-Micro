@@ -24,6 +24,7 @@ void leds_encender(uint8_t pos, LedColor color);
 void buzzer_init(void);
 void buzzer_sonar(Sonido s);
 void buzzer_actualizar(void);
+void adc_init(void);
 uint16_t adc_potenciometro(void);
 bool adc_ldr_tapado(void);
 

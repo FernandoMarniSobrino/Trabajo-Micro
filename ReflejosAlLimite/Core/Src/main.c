@@ -114,6 +114,7 @@ int main(void)
 leds_init();
 botones_init();
 buzzer_init();
+adc_init();
 oled_init();
 ranking_init();
 fsm_init();
