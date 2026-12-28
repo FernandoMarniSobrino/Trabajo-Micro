@@ -111,6 +111,7 @@ int main(void)
   MX_SPI1_Init();
   MX_USB_HOST_Init();
   /* USER CODE BEGIN 2 */
+leds_init();
 botones_init();
 oled_init();
 ranking_init();

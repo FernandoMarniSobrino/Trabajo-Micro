@@ -18,6 +18,7 @@ typedef struct {Modo modo; uint8_t ronda, total_rondas;  uint8_t posicion; bool 
 void botones_init(void);
 bool botones_leer(Pulsacion *p);
 void botones_vaciar(void);
+void leds_init(void);
 void leds_apagar(void);
 void leds_encender(uint8_t pos, LedColor color);
 void buzzer_sonar(Sonido s);
