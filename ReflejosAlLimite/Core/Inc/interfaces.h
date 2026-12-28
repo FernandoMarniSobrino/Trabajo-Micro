@@ -11,17 +11,20 @@ typedef enum {MODO_INDIVIDUAL, MODO_DOS_JUG, MODO_TRAMPA, MODO_CONTRARRELOJ, NUM
 typedef enum {LED_VERDE, LED_ROJO} LedColor;
 typedef enum {SON_INICIO, SON_ACIERTO, SON_FALLO, SON_FIN} Sonido;
 
-typedef struct {uint8_t id; uint32_t t_ms,} Pulsacion;
-typedef struct {Modo modo; uint8_t ronda, total_rondas;  uint8_t posicion; bool es_trampa; uint32_t t_total_ms; uint16_t aciertos, intentos; uint8_t puntos[2]; uint32_t duracion_ms; bool superado
+typedef struct {uint8_t id; uint32_t t_ms;} Pulsacion;
+typedef struct {Modo modo; uint8_t ronda, total_rondas;  uint8_t posicion; bool es_trampa; uint32_t t_total_ms; uint16_t aciertos, intentos; uint8_t puntos[2]; uint32_t duracion_ms; bool superado;
 }Partida;
 
 void botones_init(void);
 bool botones_leer(Pulsacion *p);
 void botones_vaciar(void);
+void leds_init(void);
 void leds_apagar(void);
 void leds_encender(uint8_t pos, LedColor color);
+void buzzer_init(void);
 void buzzer_sonar(Sonido s);
-void buzzer_actualizador(void);
+void buzzer_actualizar(void);
+void adc_init(void);
 uint16_t adc_potenciometro(void);
 bool adc_ldr_tapado(void);
 
