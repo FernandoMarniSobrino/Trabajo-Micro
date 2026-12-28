@@ -113,6 +113,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
 leds_init();
 botones_init();
+buzzer_init();
 oled_init();
 ranking_init();
 fsm_init();

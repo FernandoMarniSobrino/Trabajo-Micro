@@ -21,6 +21,7 @@ void botones_vaciar(void);
 void leds_init(void);
 void leds_apagar(void);
 void leds_encender(uint8_t pos, LedColor color);
+void buzzer_init(void);
 void buzzer_sonar(Sonido s);
 void buzzer_actualizar(void);
 uint16_t adc_potenciometro(void);
