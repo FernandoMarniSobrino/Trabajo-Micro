@@ -15,7 +15,7 @@ static uint32_t escalar(uint16_t pot, uint32_t min, uint32_t max)
 
 static uint32_t ventana = 1500;
 
-void modos_inicia(Partida *p, Modo m, uint16_t pot)
+void modos_iniciar(Partida *p, Modo m, uint16_t pot)
 {
 	static const uint8_t rondas[NUM_MODOS]= {RONDAS_INDIVIDUAL, RONDAS_DOS_JUG, RONDAS_TRAMPA,0};
 	memset(p,0,sizeof *p);
@@ -32,7 +32,7 @@ void modos_nuevo_estimulo(Partida *p){
 	p->ronda++;
 }
 
-void mostrar_mostrar_estimulo(Partida *p){
+void modos_mostrar_estimulo(const Partida *p){
 	leds_apagar();
 	leds_encender(p->posicion,p->es_trampa ? LED_ROJO : LED_VERDE);
 	if(p->modo==MODO_DOS_JUG)
@@ -77,7 +77,17 @@ static Veredicto pulsacion_trampa(Partida *p, uint8_t boton, uint32_t t){
 	return V_ACIERTO;
 }
 
-static Veredicto pulsacion_contrarreloj(Partida *p, uint8_t boton, uint32_t reaccion_ms){
+static Veredicto pulsacion_contrarreloj(Partida *p, uint8_t boton){
+	p->intentos++;
+	if(boton != p->posicion){
+		return V_FALLO;
+	}
+	p->aciertos++;
+	return V_ACIERTO;
+}
+
+Veredicto modos_pulsacion(Partida *p, uint8_t boton, uint32_t reaccion_ms){
+	if(boton >= NUM_POS) return V_NADA;
 	switch(p->modo){
 	case MODO_INDIVIDUAL: return pulsacion_individual(p,boton,reaccion_ms);
 	case MODO_DOS_JUG: return pulsacion_dos_jug(p,boton);

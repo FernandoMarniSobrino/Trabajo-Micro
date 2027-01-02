@@ -7,9 +7,14 @@ static uint8_t anterior=0xFF;
 static uint32_t aleatorio(void)
 {
 	estado ^= estado <<13;
-	estado ^= estado<<17;
+	estado ^= estado>>17;
 	estado ^= estado<<5;
 	return estado;
+}
+
+uint32_t estimulos_entre(uint32_t min, uint32_t max)
+{
+	return min + aleatorio() % (max - min + 1);
 }
 
 void estimulos_semilla(uint32_t semilla)
@@ -18,7 +23,7 @@ void estimulos_semilla(uint32_t semilla)
 	anterior=0xFF;
 }
 
-uint32_t estimulos_posicion(uint8_t n)
+uint8_t estimulos_posicion(uint8_t n)
 {
 	uint8_t p;
 	do{
